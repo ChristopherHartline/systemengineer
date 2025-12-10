@@ -1,0 +1,416 @@
+<svg viewBox="0 0 1600 1400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="800" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#000">
+    FALCON TOSA: UML Component Diagram
+  </text>
+  <text x="800" y="55" font-size="14" text-anchor="middle" fill="#666">
+    Software Architecture - Component Relationships
+  </text>
+  
+  <!-- Component styling definitions -->
+  <defs>
+    <!-- Component box style -->
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- Interface lollipop -->
+    <marker id="provides" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <circle cx="4" cy="4" r="3" fill="white" stroke="#2196F3" stroke-width="1.5"/>
+    </marker>
+    
+    <!-- Interface socket -->
+    <marker id="requires" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M 2 2 L 2 8 L 8 5 Z" fill="white" stroke="#2196F3" stroke-width="1.5"/>
+    </marker>
+    
+    <!-- Dependency arrow -->
+    <marker id="dependency" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#666" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 1: EXTERNAL SYSTEMS -->
+  <!-- ============================================ -->
+  <g id="external-layer">
+    <rect x="50" y="80" width="1500" height="120" fill="#FFF3E0" stroke="#FF9800" stroke-width="2" rx="5"/>
+    <text x="800" y="105" font-size="16" font-weight="bold" text-anchor="middle" fill="#E65100">
+      «external» HARDWARE LAYER (Partner Responsibility)
+    </text>
+    
+    <!-- SBA Components -->
+    <g id="sba-imu">
+      <rect x="100" y="120" width="180" height="60" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="190" y="140" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="190" y="155" font-size="14" font-weight="bold" text-anchor="middle">IMU_SBA</text>
+      <text x="190" y="170" font-size="10" text-anchor="middle" fill="#666">SPI Driver + DDS Pub</text>
+    </g>
+    
+    <g id="sba-gps">
+      <rect x="320" y="120" width="180" height="60" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="410" y="140" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="410" y="155" font-size="14" font-weight="bold" text-anchor="middle">GPS_SBA</text>
+      <text x="410" y="170" font-size="10" text-anchor="middle" fill="#666">UART + DDS Pub</text>
+    </g>
+    
+    <g id="sba-csac">
+      <rect x="540" y="120" width="180" height="60" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="630" y="140" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="630" y="155" font-size="14" font-weight="bold" text-anchor="middle">CSAC_SBA</text>
+      <text x="630" y="170" font-size="10" text-anchor="middle" fill="#666">UART + PTP Master</text>
+    </g>
+    
+    <g id="sba-gyro">
+      <rect x="760" y="120" width="180" height="60" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="850" y="140" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="850" y="155" font-size="14" font-weight="bold" text-anchor="middle">OpticalGyro_SBA</text>
+      <text x="850" y="170" font-size="10" text-anchor="middle" fill="#666">SPI + DDS Pub</text>
+    </g>
+    
+    <g id="sba-health">
+      <rect x="980" y="120" width="180" height="60" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="1070" y="140" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="1070" y="155" font-size="14" font-weight="bold" text-anchor="middle">SystemHealth</text>
+      <text x="1070" y="170" font-size="10" text-anchor="middle" fill="#666">IPMI Monitor</text>
+    </g>
+  </g>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 2: MIDDLEWARE -->
+  <!-- ============================================ -->
+  <g id="middleware-layer">
+    <rect x="50" y="230" width="1500" height="100" fill="#E3F2FD" stroke="#2196F3" stroke-width="2" rx="5"/>
+    <text x="800" y="255" font-size="16" font-weight="bold" text-anchor="middle" fill="#1565C0">
+      «middleware» DDS MESSAGING LAYER
+    </text>
+    
+    <!-- OpenDDS Component -->
+    <g id="opendds">
+      <rect x="200" y="270" width="400" height="45" fill="#BBDEFB" stroke="#2196F3" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="400" y="288" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="400" y="303" font-size="14" font-weight="bold" text-anchor="middle">OpenDDS_Middleware</text>
+      <circle cx="190" cy="292" r="4" fill="#2196F3"/>
+      <text x="150" y="295" font-size="10" text-anchor="end" fill="#1565C0">«provides» DDS</text>
+    </g>
+    
+    <!-- ProtoBuf Component -->
+    <g id="protobuf">
+      <rect x="650" y="270" width="400" height="45" fill="#BBDEFB" stroke="#2196F3" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="850" y="288" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="850" y="303" font-size="14" font-weight="bold" text-anchor="middle">ProtoBuf_Serialization</text>
+      <circle cx="640" cy="292" r="4" fill="#2196F3"/>
+      <text x="600" y="295" font-size="10" text-anchor="end" fill="#1565C0">«provides» Serialization</text>
+    </g>
+  </g>
+  
+  <!-- Connections from SBAs to DDS -->
+  <path d="M 190 180 L 190 240 L 300 270" stroke="#FF9800" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <path d="M 410 180 L 410 240 L 350 270" stroke="#FF9800" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <path d="M 630 180 L 630 240 L 400 270" stroke="#FF9800" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <path d="M 850 180 L 850 240 L 450 270" stroke="#FF9800" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <text x="300" y="225" font-size="9" fill="#666">«publish»</text>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 3: DDS ABSTRACTION -->
+  <!-- ============================================ -->
+  <g id="dds-abstraction-layer">
+    <rect x="50" y="360" width="1500" height="100" fill="#F3E5F5" stroke="#9C27B0" stroke-width="2" rx="5"/>
+    <text x="800" y="385" font-size="16" font-weight="bold" text-anchor="middle" fill="#6A1B9A">
+      «interface» DDS ABSTRACTION LAYER
+    </text>
+    
+    <!-- DDS Subscriber Component -->
+    <g id="dds-subscriber">
+      <rect x="250" y="405" width="500" height="40" fill="#E1BEE7" stroke="#9C27B0" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="500" y="420" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="500" y="435" font-size="14" font-weight="bold" text-anchor="middle">DDS_Subscriber_Manager</text>
+      <circle cx="240" cy="425" r="4" fill="#9C27B0"/>
+      <text x="180" y="428" font-size="10" text-anchor="end" fill="#6A1B9A">«provides» MessageQueue</text>
+    </g>
+    
+    <!-- Message Buffer Component -->
+    <g id="message-buffer">
+      <rect x="800" y="405" width="350" height="40" fill="#E1BEE7" stroke="#9C27B0" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="975" y="420" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="975" y="435" font-size="14" font-weight="bold" text-anchor="middle">LockFree_RingBuffer</text>
+    </g>
+  </g>
+  
+  <!-- Connection from DDS to Abstraction -->
+  <path d="M 400 315 L 400 405" stroke="#2196F3" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#dependency)"/>
+  <text x="410" y="360" font-size="9" fill="#666">«use»</text>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 4: FUSION ENGINE CORE -->
+  <!-- ============================================ -->
+  <g id="fusion-core-layer">
+    <rect x="50" y="490" width="1500" height="380" fill="#E8F5E9" stroke="#4CAF50" stroke-width="3" rx="5"/>
+    <text x="800" y="520" font-size="18" font-weight="bold" text-anchor="middle" fill="#2E7D32">
+      «subsystem» FUSION ENGINE CORE (Your Responsibility)
+    </text>
+    
+    <!-- EKF Component -->
+    <g id="ekf-component">
+      <rect x="100" y="545" width="400" height="140" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="300" y="565" font-size="13" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="300" y="583" font-size="16" font-weight="bold" text-anchor="middle">ExtendedKalmanFilter</text>
+      <line x1="110" y1="590" x2="490" y2="590" stroke="#4CAF50" stroke-width="1"/>
+      <text x="120" y="610" font-size="11" fill="#333">+ predict(u_imu, dt): State</text>
+      <text x="120" y="628" font-size="11" fill="#333">+ update(z, H, R): State</text>
+      <text x="120" y="646" font-size="11" fill="#333">+ getCovariance(): Matrix17x17</text>
+      <text x="120" y="664" font-size="11" fill="#333">- F_matrix: Matrix17x17</text>
+      <text x="120" y="678" font-size="11" fill="#333">- Q_matrix: Matrix17x17</text>
+      <circle cx="90" cy="615" r="4" fill="#4CAF50"/>
+      <text x="50" y="618" font-size="10" text-anchor="end" fill="#2E7D32">«provides» Navigation</text>
+    </g>
+    
+    <!-- Particle Filter Component -->
+    <g id="pf-component">
+      <rect x="550" y="545" width="400" height="140" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="750" y="565" font-size="13" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="750" y="583" font-size="16" font-weight="bold" text-anchor="middle">ParticleFilter</text>
+      <text x="750" y="598" font-size="10" text-anchor="middle" fill="#E65100">«optional - GPU»</text>
+      <line x1="560" y1="605" x2="940" y2="605" stroke="#4CAF50" stroke-width="1"/>
+      <text x="570" y="625" font-size="11" fill="#333">+ propagate(u_imu, dt): void</text>
+      <text x="570" y="643" font-size="11" fill="#333">+ updateWeights(z): void</text>
+      <text x="570" y="661" font-size="11" fill="#333">+ resample(): void</text>
+      <text x="570" y="678" font-size="11" fill="#333">- particles: Array[5000, 17]</text>
+    </g>
+    
+    <!-- OpenMP Parallelization Component -->
+    <g id="openmp-component">
+      <rect x="1000" y="545" width="350" height="60" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="1175" y="563" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="1175" y="580" font-size="14" font-weight="bold" text-anchor="middle">OpenMP_MatrixOps</text>
+      <text x="1175" y="595" font-size="10" text-anchor="middle" fill="#666">CPU Parallelization</text>
+    </g>
+    
+    <!-- AI Augmentation Components -->
+    <g id="ai-components">
+      <rect x="100" y="710" width="600" height="145" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="400" y="730" font-size="13" font-weight="bold" text-anchor="middle" fill="#F57F17">«subsystem» AI Augmentation</text>
+      
+      <!-- Bias Predictor -->
+      <rect x="120" y="750" width="260" height="85" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+      <text x="250" y="768" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="250" y="783" font-size="13" font-weight="bold" text-anchor="middle">BiasPredictor_NN</text>
+      <text x="130" y="800" font-size="10" fill="#333">+ infer(features): Array[6]</text>
+      <text x="130" y="815" font-size="10" fill="#333">- model: TensorRT_Engine</text>
+      <text x="130" y="828" font-size="9" fill="#666">Update: 10 Hz, ~2ms</text>
+      
+      <!-- Q-Matrix Tuner -->
+      <rect x="410" y="750" width="260" height="85" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+      <text x="540" y="768" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="540" y="783" font-size="13" font-weight="bold" text-anchor="middle">QMatrixTuner_NN</text>
+      <text x="420" y="800" font-size="10" fill="#333">+ infer(conditions): Array[17]</text>
+      <text x="420" y="815" font-size="10" fill="#333">- model: TensorRT_Engine</text>
+      <text x="420" y="828" font-size="9" fill="#666">Update: 1 Hz, ~0.5ms</text>
+    </g>
+    
+    <!-- Solution Aggregator -->
+    <g id="aggregator-component">
+      <rect x="750" y="710" width="600" height="85" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="1050" y="730" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="1050" y="748" font-size="15" font-weight="bold" text-anchor="middle">SolutionAggregator</text>
+      <line x1="760" y1="755" x2="1340" y2="755" stroke="#4CAF50" stroke-width="1"/>
+      <text x="770" y="773" font-size="11" fill="#333">+ aggregate(ekf, pf, ai): NavSolution</text>
+      <text x="770" y="788" font-size="11" fill="#333">- blendWeights(conditions): Array[3]</text>
+      <circle cx="1360" cy="750" r="4" fill="#4CAF50"/>
+      <text x="1420" y="753" font-size="10" text-anchor="start" fill="#2E7D32">«provides» FinalNav</text>
+    </g>
+    
+    <!-- Coordinate Utils -->
+    <g id="utils-component">
+      <rect x="750" y="820" width="280" height="35" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5" rx="2"/>
+      <text x="890" y="835" font-size="11" font-weight="bold" text-anchor="middle">«utility»</text>
+      <text x="890" y="848" font-size="12" font-weight="bold" text-anchor="middle">CoordinateTransforms</text>
+    </g>
+    
+    <!-- Logger Component -->
+    <g id="logger-component">
+      <rect x="1070" y="820" width="280" height="35" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5" rx="2"/>
+      <text x="1210" y="835" font-size="11" font-weight="bold" text-anchor="middle">«utility»</text>
+      <text x="1210" y="848" font-size="12" font-weight="bold" text-anchor="middle">ProtoBuf_DataLogger</text>
+    </g>
+  </g>
+  
+  <!-- Connections within Fusion Core -->
+  <!-- DDS Subscriber to EKF -->
+  <path d="M 300 460 L 300 545" stroke="#9C27B0" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#dependency)"/>
+  <text x="310" y="500" font-size="9" fill="#666">IMU data</text>
+  
+  <!-- OpenMP to EKF -->
+  <path d="M 1000 575 L 500 615" stroke="#4CAF50" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#dependency)"/>
+  <text x="700" y="585" font-size="9" fill="#666">«use» parallel ops</text>
+  
+  <!-- AI to EKF -->
+  <path d="M 250 710 L 250 685" stroke="#FBC02D" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <text x="260" y="700" font-size="9" fill="#666">bias correction</text>
+  
+  <path d="M 540 710 L 400 685" stroke="#FBC02D" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <text x="470" y="700" font-size="9" fill="#666">Q scaling</text>
+  
+  <!-- EKF/PF to Aggregator -->
+  <path d="M 500 615 L 750 735" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <path d="M 750 625 L 950 710" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <text x="620" y="670" font-size="9" fill="#666">«feed»</text>
+  
+  <!-- Aggregator to Logger -->
+  <path d="M 1150 795 L 1210 820" stroke="#4CAF50" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#dependency)"/>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 5: OUTPUT -->
+  <!-- ============================================ -->
+  <g id="output-layer">
+    <rect x="50" y="900" width="1500" height="100" fill="#FFEBEE" stroke="#D32F2F" stroke-width="2" rx="5"/>
+    <text x="800" y="925" font-size="16" font-weight="bold" text-anchor="middle" fill="#B71C1C">
+      «external» OUTPUT / VEHICLE INTERFACE
+    </text>
+    
+    <!-- Navigation Output Component -->
+    <g id="nav-output">
+      <rect x="300" y="945" width="400" height="40" fill="#FFCDD2" stroke="#D32F2F" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="500" y="960" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="500" y="975" font-size="14" font-weight="bold" text-anchor="middle">DDS_NavOutput_Publisher</text>
+    </g>
+    
+    <!-- ABA Component -->
+    <g id="aba-output">
+      <rect x="750" y="945" width="400" height="40" fill="#FFCDD2" stroke="#D32F2F" stroke-width="2" rx="3" filter="url(#shadow)"/>
+      <text x="950" y="960" font-size="12" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="950" y="975" font-size="14" font-weight="bold" text-anchor="middle">ABA_MIL-STD-1553B</text>
+    </g>
+  </g>
+  
+  <!-- Connection from Aggregator to Output -->
+  <path d="M 1050 795 L 1050 870 L 500 945" stroke="#D32F2F" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <path d="M 1050 870 L 950 945" stroke="#D32F2F" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <text x="900" y="870" font-size="9" fill="#666">100 Hz output</text>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 6: SUPPORT SERVICES -->
+  <!-- ============================================ -->
+  <g id="support-layer">
+    <rect x="50" y="1020" width="700" height="180" fill="#F5F5F5" stroke="#757575" stroke-width="2" rx="5"/>
+    <text x="400" y="1045" font-size="16" font-weight="bold" text-anchor="middle" fill="#424242">
+      «support» OFFLINE TRAINING & ANALYSIS
+    </text>
+    
+    <!-- GTSAM Component -->
+    <g id="gtsam-component">
+      <rect x="80" y="1065" width="300" height="60" fill="#E0E0E0" stroke="#757575" stroke-width="1.5" rx="3"/>
+      <text x="230" y="1083" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="230" y="1098" font-size="13" font-weight="bold" text-anchor="middle">GTSAM_PostProcessor</text>
+      <text x="90" y="1115" font-size="10" fill="#333">Factor Graph Optimization</text>
+    </g>
+    
+    <!-- PyTorch Training -->
+    <g id="pytorch-component">
+      <rect x="420" y="1065" width="300" height="60" fill="#E0E0E0" stroke="#757575" stroke-width="1.5" rx="3"/>
+      <text x="570" y="1083" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="570" y="1098" font-size="13" font-weight="bold" text-anchor="middle">PyTorch_Training</text>
+      <text x="430" y="1115" font-size="10" fill="#333">NN Model Development</text>
+    </g>
+    
+    <!-- TensorRT Export -->
+    <g id="tensorrt-export">
+      <rect x="80" y="1145" width="300" height="40" fill="#E0E0E0" stroke="#757575" stroke-width="1.5" rx="3"/>
+      <text x="230" y="1160" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="230" y="1175" font-size="12" font-weight="bold" text-anchor="middle">TensorRT_Optimizer</text>
+    </g>
+    
+    <!-- Simulation -->
+    <g id="simulation-component">
+      <rect x="420" y="1145" width="300" height="40" fill="#E0E0E0" stroke="#757575" stroke-width="1.5" rx="3"/>
+      <text x="570" y="1160" font-size="11" font-weight="bold" text-anchor="middle">«component»</text>
+      <text x="570" y="1175" font-size="12" font-weight="bold" text-anchor="middle">FlightSimulator</text>
+    </g>
+  </g>
+  
+  <!-- Training pipeline connections -->
+  <path d="M 230 1125 L 230 1145" stroke="#757575" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <path d="M 570 1125 L 380 1145" stroke="#757575" stroke-width="2" fill="none" marker-end="url(#dependency)"/>
+  <text x="450" y="1140" font-size="9" fill="#666">train</text>
+  
+  <!-- ============================================ -->
+  <!-- LAYER 7: CONFIGURATION -->
+  <!-- ============================================ -->
+  <g id="config-layer">
+    <rect x="800" y="1020" width="700" height="180" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2" rx="5"/>
+    <text x="1150" y="1045" font-size="16" font-weight="bold" text-anchor="middle" fill="#F57F17">
+      «configuration» CONFIG FILES
+    </text>
+    
+    <!-- Config files -->
+    <rect x="830" y="1070" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="970" y="1090" font-size="12" font-weight="bold" text-anchor="middle">fusion_config.yaml</text>
+    
+    <rect x="830" y="1115" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="970" y="1135" font-size="12" font-weight="bold" text-anchor="middle">ekf_params.yaml</text>
+    
+    <rect x="830" y="1160" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="970" y="1180" font-size="12" font-weight="bold" text-anchor="middle">sensor_calibration.yaml</text>
+    
+    <rect x="1150" y="1070" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="1290" y="1090" font-size="12" font-weight="bold" text-anchor="middle">dds_config.xml</text>
+    
+    <rect x="1150" y="1115" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="1290" y="1135" font-size="12" font-weight="bold" text-anchor="middle">ai_models/*.trt</text>
+    
+    <rect x="1150" y="1160" width="280" height="35" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.5" rx="2"/>
+    <text x="1290" y="1180" font-size="12" font-weight="bold" text-anchor="middle">deployment_config.yaml</text>
+  </g>
+  
+  <!-- Config to main components -->
+  <path d="M 970 1070 L 900 870" stroke="#FBC02D" stroke-width="1.5" fill="none" stroke-dasharray="3,3"/>
+  <path d="M 1290 1070 L 600 460" stroke="#FBC02D" stroke-width="1.5" fill="none" stroke-dasharray="3,3"/>
+  <text x="800" y="950" font-size="9" fill="#666">«configure»</text>
+  
+  <!-- ============================================ -->
+  <!-- LEGEND -->
+  <!-- ============================================ -->
+  <g id="legend">
+    <rect x="50" y="1230" width="1500" height="150" fill="#FAFAFA" stroke="#424242" stroke-width="2" rx="5"/>
+    <text x="800" y="1255" font-size="16" font-weight="bold" text-anchor="middle">UML Component Diagram Legend</text>
+    
+    <!-- Stereotypes -->
+    <text x="80" y="1285" font-size="12" font-weight="bold">Stereotypes:</text>
+    <text x="90" y="1305" font-size="11">«component» - Software module</text>
+    <text x="90" y="1323" font-size="11">«subsystem» - Group of components</text>
+    <text x="90" y="1341" font-size="11">«external» - Hardware/partner code</text>
+    <text x="90" y="1359" font-size="11">«interface» - API layer</text>
+    
+    <!-- Relationships -->
+    <text x="380" y="1285" font-size="12" font-weight="bold">Relationships:</text>
+    <line x1="390" y1="1295" x2="450" y2="1295" stroke="#666" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#dependency)"/>
+    <text x="460" y="1300" font-size="11">«use» - Dependency</text>
+    
+    <circle cx="400" cy="1315" r="4" fill="#2196F3"/>
+    <text x="415" y="1320" font-size="11">«provides» - Interface provided</text>
+    
+    <path d="M 390 1335 L 390 1341 L 396 1338 Z" fill="white" stroke="#2196F3" stroke-width="1.5"/>
+    <text x="415" y="1341" font-size="11">«requires» - Interface required</text>
+    
+    <text x="390" y="1363" font-size="11" fill="#E65100">Orange - Hardware partner</text>
+    
+    <!-- Update rates -->
+    <text x="720" y="1285" font-size="12" font-weight="bold">Update Rates:</text>
+    <text x="730" y="1305" font-size="11">IMU → EKF: 1000 Hz (1ms)</text>
+    <text x="730" y="1323" font-size="11">EKF → Aggregator: 1000 Hz</text>
+    <text x="730" y="1341" font-size="11">PF: 10 Hz (100ms) - GPU</text>
+    <text x="730" y="1359" font-size="11">Nav Output: 100 Hz (10ms)</text>
+    
+    <!-- AI Rates -->
+    <text x="1050" y="1285" font-size="12" font-weight="bold">AI Update Rates:</text>
+    <text x="1060" y="1305" font-size="11">Bias Predictor: 10 Hz (~2ms)</text>
+    <text x="1060" y="1323" font-size="11">Q-Matrix Tuner: 1 Hz (~0.5ms)</text>
+    <text x="1060" y="1341" font-size="11">TensorRT FP16 on GPU</text>
+    <text x="1060" y="1359" font-size="11">Total AI overhead: ~2%</text>
+  </g>
+  
+  <!-- Bottom note -->
+  <text x="800" y="1395" font-size="10" text-anchor="middle" fill="#666">
+    Note: Dashed lines indicate runtime dependencies. Solid lines indicate compile-time dependencies or data flow.
+  </text>
+</svg>

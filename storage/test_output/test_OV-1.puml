@@ -1,0 +1,55 @@
+@startuml OV-1
+!theme plain
+title OV-1: High-Level Operational Concept Graphic
+
+note top : "Industrial Temperature Monitoring System..." as context_note
+
+skinparam {
+  packageStyle rectangle
+  backgroundColor white
+  actorBorderColor #2C3E50
+  actorBackgroundColor #3498DB
+  componentBorderColor #27AE60
+  componentBackgroundColor #2ECC71
+  cloudBorderColor #E74C3C
+  cloudBackgroundColor #EC7063
+}
+
+' Stakeholders
+actor "Facility Manager" as stakeholder0
+actor "Operations Director" as stakeholder1
+actor "IT Administrator" as stakeholder2
+
+' Operational Actors
+actor "- warehouse operators who moni" as actor0
+actor "- maintenance personnel who re" as actor1
+
+package "System" {
+  component "- field technicians who servic" as node0
+
+  component "design a temperature monitorin" as cap0
+  component "- warehouse operators who moni" as cap1
+  component "- real-time monitoring capabil" as cap2
+  component "- mobile access for remote mon" as cap3
+}
+
+' External Systems
+cloud "- integration with external hv" as ext0
+
+' Operational Flows
+stakeholder0 --> node0 : Interacts
+stakeholder1 --> node0 : Interacts
+stakeholder2 --> node0 : Interacts
+actor0 --> node0 : Operates
+actor1 --> node0 : Operates
+node0 --> ext0 : Data Exchange
+
+legend right
+  OV-1: High-Level Operational Concept
+  ====
+  Actors: System Operators/Users
+  Components: Operational Nodes
+  Clouds: External Systems
+endlegend
+
+@enduml
